@@ -11,6 +11,8 @@ export class HeroScene {
   private animationId: number = 0;
   private canvas: HTMLCanvasElement;
   private linesMesh: THREE.LineSegments | null = null;
+  private boundOnMouseMove: (e: MouseEvent) => void;
+  private boundOnResize: () => void;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -68,8 +70,10 @@ export class HeroScene {
 
     this.createLines();
 
-    window.addEventListener('mousemove', this.onMouseMove.bind(this));
-    window.addEventListener('resize', this.onResize.bind(this));
+    this.boundOnMouseMove = this.onMouseMove.bind(this);
+    this.boundOnResize = this.onResize.bind(this);
+    window.addEventListener('mousemove', this.boundOnMouseMove);
+    window.addEventListener('resize', this.boundOnResize);
   }
 
   private createLines(): void {
@@ -150,7 +154,7 @@ export class HeroScene {
   dispose(): void {
     cancelAnimationFrame(this.animationId);
     this.renderer.dispose();
-    window.removeEventListener('mousemove', this.onMouseMove.bind(this));
-    window.removeEventListener('resize', this.onResize.bind(this));
+    window.removeEventListener('mousemove', this.boundOnMouseMove);
+    window.removeEventListener('resize', this.boundOnResize);
   }
 }
